@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Tableau de bord
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h2 class="mb-4">
+
+Tableau de bord
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card card-dashboard bg-primary text-white">
+
+<div class="card-body">
+
+<h5>
+
+Gestion des Maîtres
+
+</h5>
+
+<p>
+
+Créer, modifier et supprimer les maîtres.
+
+</p>
+
+<a href="{{ url_for('maitres.lister') }}"
+
+class="btn btn-light">
+
+Accéder
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard bg-success text-white">
+
+<div class="card-body">
+
+<h5>
+
+Gestion des Classes
+
+</h5>
+
+<p>
+
+Créer et gérer les classes.
+
+</p>
+
+<a href="{{ url_for('classes.lister') }}"
+
+class="btn btn-light">
+
+Accéder
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard bg-warning text-dark">
+
+<div class="card-body">
+
+<h5>
+
+Gestion des Talibés
+
+</h5>
+
+<p>
+
+Enregistrer les élèves.
+
+</p>
+
+<a href="{{ url_for('talibes.lister') }}"
+
+class="btn btn-dark">
+
+Accéder
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard bg-info text-white">
+
+<div class="card-body">
+
+<h5>
+
+Progressions
+
+</h5>
+
+<p>
+
+Suivi des apprentissages.
+
+</p>
+
+<a href="{{ url_for('progressions.lister') }}"
+
+class="btn btn-light">
+
+Accéder
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h4>
+
+Bienvenue dans le système de gestion d'une Daara
+
+</h4>
+
+<p>
+
+Cette application permet de gérer les maîtres, les classes, les talibés ainsi que leurs progressions dans l'apprentissage du Coran.
+
+Utilisez le menu situé à gauche pour accéder rapidement aux différents modules.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

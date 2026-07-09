@@ -1,39 +1,39 @@
-
-from flask import Flask
 from flask_wtf import FlaskForm
-from wtforms import StringField, SelectField, SubmitField
+from wtforms import StringField, SubmitField
 from wtforms.validators import DataRequired, Length
 
 
-class ClasseForm(FlaskForm):
+class MaitreForm(FlaskForm):
 
-    code = StringField(
-        "Code",
+    matricule = StringField(
+        "Matricule",
         validators=[
             DataRequired(),
             Length(max=50)
         ]
     )
 
-    libelle = StringField(
-        "Libellé",
+    prenom = StringField(
+        "Prénom",
         validators=[
             DataRequired(),
             Length(max=100)
         ]
     )
 
-    niveau = StringField(
-        "Niveau",
+    nom = StringField(
+        "Nom",
         validators=[
             DataRequired(),
-            Length(max=50)
+            Length(max=100)
         ]
     )
 
-    maitre_matricule = SelectField(
-        "Maître",
-        validators=[DataRequired()]
+    telephone = StringField(
+        "Téléphone",
+        validators=[
+            Length(max=20)
+        ]
     )
 
     submit = SubmitField("Enregistrer")

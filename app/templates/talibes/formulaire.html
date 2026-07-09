@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if talibe %}
+Modifier un Talibé
+{% else %}
+Nouveau Talibé
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>
+
+                {% if talibe %}
+
+                    Modifier un Talibé
+
+                {% else %}
+
+                    Ajouter un Talibé
+
+                {% endif %}
+
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+
+                    {{ form.matricule.label(class="form-label") }}
+
+                    {% if talibe %}
+
+                        {{ form.matricule(class="form-control", readonly=True) }}
+
+                    {% else %}
+
+                        {{ form.matricule(class="form-control") }}
+
+                    {% endif %}
+
+                    {% for erreur in form.matricule.errors %}
+                        <div class="text-danger">{{ erreur }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.prenom.label(class="form-label") }}
+                    {{ form.prenom(class="form-control") }}
+
+                    {% for erreur in form.prenom.errors %}
+                        <div class="text-danger">{{ erreur }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.nom.label(class="form-label") }}
+                    {{ form.nom(class="form-control") }}
+
+                    {% for erreur in form.nom.errors %}
+                        <div class="text-danger">{{ erreur }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.date_naissance.label(class="form-label") }}
+                    {{ form.date_naissance(class="form-control") }}
+
+                    {% for erreur in form.date_naissance.errors %}
+                        <div class="text-danger">{{ erreur }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.nom_tuteur.label(class="form-label") }}
+                    {{ form.nom_tuteur(class="form-control") }}
+
+                    {% for erreur in form.nom_tuteur.errors %}
+                        <div class="text-danger">{{ erreur }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.telephone_tuteur.label(class="form-label") }}
+                    {{ form.telephone_tuteur(class="form-control") }}
+
+                    {% for erreur in form.telephone_tuteur.errors %}
+                        <div class="text-danger">{{ erreur }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.classe_code.label(class="form-label") }}
+                    {{ form.classe_code(class="form-select") }}
+
+                    {% for erreur in form.classe_code.errors %}
+                        <div class="text-danger">{{ erreur }}</div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mt-4">
+
+                    {{ form.submit(class="btn btn-primary") }}
+
+                    <a href="{{ url_for('talibes.lister') }}"
+                       class="btn btn-secondary">
+
+                        Retour
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

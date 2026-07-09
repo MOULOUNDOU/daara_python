@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if progression %}
+Modifier une progression
+{% else %}
+Nouvelle progression
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-info text-white">
+
+            <h3>
+
+                {% if progression %}
+
+                    Modifier une progression
+
+                {% else %}
+
+                    Ajouter une progression
+
+                {% endif %}
+
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+
+                    {{ form.talibe_matricule.label(class="form-label") }}
+
+                    {{ form.talibe_matricule(class="form-select") }}
+
+                    {% for erreur in form.talibe_matricule.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.sourate.label(class="form-label") }}
+
+                    {{ form.sourate(class="form-control") }}
+
+                    {% for erreur in form.sourate.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.nombre_versets.label(class="form-label") }}
+
+                    {{ form.nombre_versets(class="form-control") }}
+
+                    {% for erreur in form.nombre_versets.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.date_evaluation.label(class="form-label") }}
+
+                    {{ form.date_evaluation(class="form-control") }}
+
+                    {% for erreur in form.date_evaluation.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.observations.label(class="form-label") }}
+
+                    {{ form.observations(class="form-control", rows="4") }}
+
+                    {% for erreur in form.observations.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mt-4">
+
+                    {{ form.submit(class="btn btn-info text-white") }}
+
+                    <a href="{{ url_for('progressions.lister') }}"
+                       class="btn btn-secondary">
+
+                        Retour
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}
+Liste des Progressions
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2>Liste des Progressions</h2>
+
+        <a href="{{ url_for('progressions.creer') }}"
+           class="btn btn-primary">
+
+            Nouvelle Progression
+
+        </a>
+
+    </div>
+
+    <form method="GET" class="row g-2 mb-3">
+
+        <div class="col-md-10">
+
+            <input
+                type="text"
+                name="q"
+                class="form-control"
+                placeholder="Rechercher un talibé..."
+                value="{{ q }}">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-success w-100">
+
+                Rechercher
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="mb-3">
+
+        <a href="{{ url_for('progressions.exporter') }}"
+           class="btn btn-outline-secondary">
+
+            Exporter CSV
+
+        </a>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Talibé</th>
+
+                        <th>Sourate</th>
+
+                        <th>Versets</th>
+
+                        <th>Date</th>
+
+                        <th>Observations</th>
+
+                        <th width="190">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for progression in progressions %}
+
+                    <tr>
+
+                        <td>{{ progression.id }}</td>
+
+                        <td>
+
+                            {{ progression.talibe.prenom }}
+                            {{ progression.talibe.nom }}
+
+                        </td>
+
+                        <td>{{ progression.sourate }}</td>
+
+                        <td>{{ progression.nombre_versets }}</td>
+
+                        <td>{{ progression.date_evaluation }}</td>
+
+                        <td>{{ progression.observations }}</td>
+
+                        <td>
+
+                            <a href="{{ url_for('progressions.modifier', id=progression.id) }}"
+                               class="btn btn-warning btn-sm">
+
+                                Modifier
+
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('progressions.supprimer', id=progression.id) }}"
+                                style="display:inline;">
+
+                                <button
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Supprimer cette progression ?')">
+
+                                    Supprimer
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="7"
+                            class="text-center">
+
+                            Aucune progression trouvée.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

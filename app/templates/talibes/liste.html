@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}
+Liste des Talibés
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2>Liste des Talibés</h2>
+
+        <a href="{{ url_for('talibes.creer') }}"
+           class="btn btn-primary">
+
+            Nouveau Talibé
+
+        </a>
+
+    </div>
+
+    <form method="GET" class="row g-2 mb-3">
+
+        <div class="col-md-10">
+
+            <input
+                type="text"
+                name="q"
+                class="form-control"
+                placeholder="Rechercher un talibé..."
+                value="{{ q }}">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-success w-100">
+
+                Rechercher
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="mb-3">
+
+        <a href="{{ url_for('talibes.exporter') }}"
+           class="btn btn-outline-secondary">
+
+            Exporter CSV
+
+        </a>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Matricule</th>
+
+                        <th>Prénom</th>
+
+                        <th>Nom</th>
+
+                        <th>Date naissance</th>
+
+                        <th>Tuteur</th>
+
+                        <th>Téléphone</th>
+
+                        <th>Classe</th>
+
+                        <th width="190">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for talibe in talibes %}
+
+                    <tr>
+
+                        <td>{{ talibe.matricule }}</td>
+
+                        <td>{{ talibe.prenom }}</td>
+
+                        <td>{{ talibe.nom }}</td>
+
+                        <td>{{ talibe.date_naissance }}</td>
+
+                        <td>{{ talibe.nom_tuteur }}</td>
+
+                        <td>{{ talibe.telephone_tuteur }}</td>
+
+                        <td>{{ talibe.classe.libelle }}</td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('talibes.modifier', matricule=talibe.matricule) }}"
+                                class="btn btn-warning btn-sm">
+
+                                Modifier
+
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('talibes.supprimer', matricule=talibe.matricule) }}"
+                                style="display:inline;">
+
+                                <button
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Supprimer ce talibé ?')">
+
+                                    Supprimer
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="8"
+                            class="text-center">
+
+                            Aucun talibé trouvé.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

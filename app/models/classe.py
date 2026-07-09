@@ -5,12 +5,20 @@ from app.models.base import BaseModel
 class Classe(BaseModel):
     __tablename__ = "classes"
 
-    # Clé primaire saisie par l'utilisateur
-    code = db.Column(db.String(50), primary_key=True)
+    code = db.Column(
+        db.String(50),
+        primary_key=True
+    )
 
-    libelle = db.Column(db.String(100), nullable=False)
+    libelle = db.Column(
+        db.String(100),
+        nullable=False
+    )
 
-    niveau = db.Column(db.String(50), nullable=False)
+    niveau = db.Column(
+        db.String(50),
+        nullable=False
+    )
 
     maitre_matricule = db.Column(
         db.String(50),
@@ -18,7 +26,6 @@ class Classe(BaseModel):
         nullable=False
     )
 
-    # Relations
     maitre = db.relationship(
         "Maitre",
         back_populates="classes"
@@ -27,5 +34,5 @@ class Classe(BaseModel):
     talibes = db.relationship(
         "Talibe",
         back_populates="classe",
-        cascade="all, delete-orphan"
+        cascade="all"
     )

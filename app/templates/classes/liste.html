@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}
+Liste des classes
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h2>Liste des classes</h2>
+
+        <a href="{{ url_for('classes.creer') }}"
+           class="btn btn-primary">
+
+            Nouvelle classe
+
+        </a>
+
+    </div>
+
+    <form method="GET"
+          class="row g-2 mb-3">
+
+        <div class="col-md-10">
+
+            <input
+                type="text"
+                class="form-control"
+                name="q"
+                placeholder="Rechercher une classe..."
+                value="{{ q }}">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button
+                class="btn btn-success w-100">
+
+                Rechercher
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="mb-3">
+
+        <a href="{{ url_for('classes.exporter') }}"
+           class="btn btn-outline-secondary">
+
+            Exporter CSV
+
+        </a>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Code</th>
+
+                        <th>Libellé</th>
+
+                        <th>Niveau</th>
+
+                        <th>Maître</th>
+
+                        <th width="180">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for classe in classes %}
+
+                    <tr>
+
+                        <td>{{ classe.code }}</td>
+
+                        <td>{{ classe.libelle }}</td>
+
+                        <td>{{ classe.niveau }}</td>
+
+                        <td>
+
+                            {{ classe.maitre.prenom }}
+                            {{ classe.maitre.nom }}
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('classes.modifier', code=classe.code) }}"
+                                class="btn btn-warning btn-sm">
+
+                                Modifier
+
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('classes.supprimer', code=classe.code) }}"
+                                style="display:inline;">
+
+                                <button
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Supprimer cette classe ?')">
+
+                                    Supprimer
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5"
+                            class="text-center">
+
+                            Aucune classe trouvée.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

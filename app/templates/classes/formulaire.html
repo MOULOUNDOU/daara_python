@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+{% if classe %}
+Modifier une classe
+{% else %}
+Nouvelle classe
+{% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>
+
+                {% if classe %}
+
+                    Modifier une classe
+
+                {% else %}
+
+                    Ajouter une classe
+
+                {% endif %}
+
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+
+                    {{ form.code.label(class="form-label") }}
+
+                    {% if classe %}
+
+                        {{ form.code(class="form-control", readonly=True) }}
+
+                    {% else %}
+
+                        {{ form.code(class="form-control") }}
+
+                    {% endif %}
+
+                    {% for erreur in form.code.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.libelle.label(class="form-label") }}
+
+                    {{ form.libelle(class="form-control") }}
+
+                    {% for erreur in form.libelle.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.niveau.label(class="form-label") }}
+
+                    {{ form.niveau(class="form-control") }}
+
+                    {% for erreur in form.niveau.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.maitre_matricule.label(class="form-label") }}
+
+                    {{ form.maitre_matricule(class="form-select") }}
+
+                    {% for erreur in form.maitre_matricule.errors %}
+
+                        <div class="text-danger">
+
+                            {{ erreur }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mt-4">
+
+                    {{ form.submit(class="btn btn-success") }}
+
+                    <a href="{{ url_for('classes.lister') }}"
+                       class="btn btn-secondary">
+
+                        Retour
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
